@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EverFrostSMP — Winter Survival Minecraft Network</title>
+  <meta name="description" content="EverFrostSMP is a cozy and competitive winter-themed Minecraft survival server for Java & Bedrock 1.21.4. Join play.everfrostsmp.net." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <div class="ambient-frost"></div>
+
+  <!-- Top Utility Strip -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div class="ticker-pill">
+        <span class="ticker-tag">Season 4 Live</span>
+        <span>Welcome to <strong>EverFrostSMP</strong> — 25% Winter Launch Sale in the Store!</span>
+      </div>
+      <div class="top-actions">
+        <button id="snow-toggle-btn" class="icon-toggle" onclick="toggleSnow()">❄ Snow: ON</button>
+        <button class="icon-toggle" onclick="copyText('play.everfrostsmp.net', 'Server IP')">📋 play.everfrostsmp.net</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic NamelessMC Hero Portal Header -->
+  <header class="hero-header">
+    <div class="hero-bg" style="background-image: url('assets/everfrost_hero.jpg');"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <!-- Left: Server Status Widget -->
+      <div class="hero-widget left" onclick="copyText('play.everfrostsmp.net', 'Server IP')" title="Click to copy Server IP">
+        <div class="widget-icon-box">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div>
+          <div class="widget-meta-label">Click to Copy IP</div>
+          <div class="widget-meta-value font-mono">
+            <span class="status-dot"></span>
+            play.everfrostsmp.net
+          </div>
+          <div style="font-size:0.78rem;color:var(--ice-bright);">148 / 500 Players Online</div>
+        </div>
+      </div>
+
+      <!-- Center: Crest & Title -->
+      <div class="hero-center">
+        <div class="hero-logo-wrap">
+          <img src="assets/everfrost_logo.jpg" alt="EverFrostSMP Emblem" />
+        </div>
+        <h1 class="hero-title">EverFrostSMP</h1>
+        <p class="hero-subtitle">A Frozen Frontier Survival Realm • Java &amp; Bedrock 1.21.4</p>
+      </div>
+
+      <!-- Right: Discord Widget -->
+      <div class="hero-widget right" onclick="copyText('https://discord.gg/everfrost', 'Discord Invite')" title="Click to copy Discord invite">
+        <div class="widget-icon-box discord">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+        </div>
+        <div>
+          <div class="widget-meta-label">Join Community</div>
+          <div class="widget-meta-value">Discord Server</div>
+          <div style="font-size:0.78rem;color:var(--aurora-teal);">312 Members Online</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Glass Navbar -->
+  <div class="navbar-wrap">
+    <nav class="navbar">
+      <div class="nav-links">
+        <button class="nav-link active" data-page="home" onclick="navigate('home')">🏠 Home</button>
+        <button class="nav-link" data-page="forums" onclick="navigate('forums')">💬 Forums</button>
+        <button class="nav-link" data-page="store" onclick="navigate('store')">💎 Store</button>
+        <button class="nav-link" data-page="vote" onclick="navigate('vote')">🗳️ Vote</button>
+        <button class="nav-link" data-page="staff" onclick="navigate('staff')">🛡️ Staff</button>
+        <button class="nav-link" data-page="rules" onclick="navigate('rules')">📜 Rules</button>
+      </div>
+      <div class="nav-right">
+        <button class="btn btn-ghost" onclick="toggleCart(true)">
+          🛒 Cart <span id="nav-cart-count" class="cart-badge">0</span>
+        </button>
+        <button id="nav-auth-btn" class="btn btn-primary" onclick="openAuthModal()">
+          Login / Register
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="container">
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page-section active">
+      <div class="portal-grid">
+        <div id="news-feed" class="stack-lg"></div>
+
+        <!-- Classic NamelessMC Right Sidebar -->
+        <aside class="sidebar-stack">
+          <!-- Server Status Widget -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><span class="status-dot"></span> Server Status</span>
+              <span class="rank-badge rank-ice">Online</span>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--text-secondary);">Active Players</span>
+                <strong class="font-mono">148 / 500</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 30%;"></div>
+              </div>
+              <div class="kv-row">
+                <span style="color:var(--text-secondary);">Java IP</span>
+                <button class="font-mono" style="color:var(--ice-bright);" onclick="copyText('play.everfrostsmp.net', 'Java IP')">play.everfrostsmp.net</button>
+              </div>
+              <div class="kv-row">
+                <span style="color:var(--text-secondary);">Bedrock Port</span>
+                <span class="font-mono">19132</span>
+              </div>
+              <div class="kv-row">
+                <span style="color:var(--text-secondary);">Version</span>
+                <span class="font-mono">1.21.4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Store Rank -->
+          <div class="card" style="border-color: rgba(251, 191, 36, 0.3);">
+            <div class="card-header">
+              <span class="card-title">✨ Featured Package</span>
+              <span class="rank-badge rank-admin">25% OFF</span>
+            </div>
+            <div class="card-body">
+              <h3 style="font-size:1.1rem;margin-bottom:0.25rem;">Everfrost+ Rank</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+                Unlock claim flight, unlimited homes, animated frost tag, and weekly Mythic keys.
+              </p>
+              <button class="btn btn-amber" style="width:100%;" onclick="navigate('store')">View in Store →</button>
+            </div>
+          </div>
+
+          <!-- Top Voters -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🏆 Top Monthly Voters</span>
+              <button style="font-size:0.78rem;color:var(--ice-bright);" onclick="navigate('vote')">Vote →</button>
+            </div>
+            <div class="card-body" id="top-voters-list" style="padding:0.75rem;"></div>
+          </div>
+
+          <!-- Recent Purchases -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">💎 Recent Supporters</span>
+            </div>
+            <div class="card-body" id="recent-purchases-list" style="padding:0.65rem 1.15rem;"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FORUMS PAGE -->
+    <section id="page-forums" class="page-section">
+      <div id="forums-index-view"></div>
+      <div id="forums-thread-view" style="display:none;"></div>
+    </section>
+
+    <!-- STORE PAGE -->
+    <section id="page-store" class="page-section">
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+          <div style="display:flex;align-items:center;gap:0.85rem;">
+            <img id="store-user-head" class="mc-head" style="width:46px;height:46px;" src="https://mc-heads.net/avatar/Steve/64" alt="Player Head" />
+            <div>
+              <div style="font-size:0.8rem;color:var(--text-secondary);">Delivering purchases to Minecraft Username:</div>
+              <input id="store-mc-input" class="input" style="margin-top:0.25rem;max-width:240px;padding:0.4rem 0.75rem;" value="Steve" oninput="updateMcUser(this.value)" placeholder="Enter username..." />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-size:0.82rem;color:var(--text-secondary);">Currency:</span>
+            <select class="input" style="width:auto;padding:0.42rem 0.75rem;" onchange="setCurrency(this.value)">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="INR">INR (₹)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-toolbar">
+        <div id="store-cat-tabs" class="pill-tabs">
+          <button class="pill-tab active" onclick="setStoreCategory('all', this)">All Items</button>
+          <button class="pill-tab" onclick="setStoreCategory('ranks', this)">Ranks</button>
+          <button class="pill-tab" onclick="setStoreCategory('keys', this)">Crate Keys</button>
+          <button class="pill-tab" onclick="setStoreCategory('cosmetics', this)">Cosmetics</button>
+          <button class="pill-tab" onclick="setStoreCategory('boosters', this)">Boosters</button>
+        </div>
+      </div>
+
+      <div id="store-grid" class="store-grid"></div>
+    </section>
+
+    <!-- VOTE PAGE -->
+    <section id="page-vote" class="page-section">
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-body">
+          <h2 style="font-size:1.35rem;margin-bottom:0.35rem;">🗳️ Vote for EverFrostSMP</h2>
+          <p style="color:var(--text-secondary);font-size:0.92rem;">
+            Support the realm daily to earn <strong>Frost Crate Keys</strong>, in-game currency, and temporary flight! Top 3 monthly voters win Store Credit.
+          </p>
+        </div>
+      </div>
+      <div id="vote-grid" class="vote-grid"></div>
+    </section>
+
+    <!-- STAFF PAGE -->
+    <section id="page-staff" class="page-section">
+      <div id="staff-sections"></div>
+    </section>
+
+    <!-- RULES PAGE -->
+    <section id="page-rules" class="page-section">
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <h2 style="font-size:1.3rem;">📜 Server Rules &amp; Guidelines</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Keep EverFrostSMP welcoming, fair, and fun for everyone.</p>
+          </div>
+          <input class="input" style="max-width:280px;" placeholder="Search rules..." oninput="renderRules(this.value)" />
+        </div>
+      </div>
+      <div id="rules-list" class="stack-lg"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--text-primary);">EverFrostSMP</strong> • Not affiliated with Mojang AB or Microsoft.
+      </div>
+      <div style="display:flex;gap:1.25rem;">
+        <a href="javascript:void(0)" onclick="navigate('rules')">Rules</a>
+        <a href="javascript:void(0)" onclick="navigate('store')">Store</a>
+        <a href="javascript:void(0)" onclick="navigate('vote')">Vote</a>
+        <a href="javascript:void(0)" onclick="copyText('play.everfrostsmp.net', 'Server IP')">play.everfrostsmp.net</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- News Post Modal -->
+  <div id="news-modal" class="modal-backdrop" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal modal-lg">
+      <div class="card-header">
+        <div>
+          <h3 id="news-modal-title" style="font-size:1.2rem;"></h3>
+          <div id="news-modal-meta" style="font-size:0.8rem;color:var(--text-muted);"></div>
+        </div>
+        <button class="icon-toggle" onclick="document.getElementById('news-modal').classList.remove('open')">✕</button>
+      </div>
+      <div class="card-body" style="max-height:72vh;overflow-y:auto;">
+        <div id="news-modal-body" style="color:var(--text-secondary);font-size:0.94rem;line-height:1.7;margin-bottom:1.5rem;"></div>
+        <h4 style="font-size:0.95rem;margin-bottom:0.75rem;">Comments</h4>
+        <div id="news-modal-comments" class="stack-lg" style="gap:0.65rem;margin-bottom:1rem;"></div>
+        <form id="news-comment-form" style="display:flex;gap:0.6rem;">
+          <input id="news-comment-input" class="input" placeholder="Write a comment..." required />
+          <button type="submit" class="btn btn-primary">Post</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Thread Modal -->
+  <div id="new-thread-modal" class="modal-backdrop" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Create Forum Thread</h3>
+        <button class="icon-toggle" onclick="document.getElementById('new-thread-modal').classList.remove('open')">✕</button>
+      </div>
+      <form class="card-body stack-lg" onsubmit="createNewThread(event)">
+        <input id="new-thread-title" class="input" placeholder="Thread title..." required />
+        <textarea id="new-thread-body" class="input" rows="4" placeholder="Write your post..." required></textarea>
+        <button type="submit" class="btn btn-primary">Publish Thread</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Sign In to EverFrostSMP</h3>
+        <button class="icon-toggle" onclick="document.getElementById('auth-modal').classList.remove('open')">✕</button>
+      </div>
+      <form class="card-body stack-lg" onsubmit="handleLogin(event)">
+        <div>
+          <label style="font-size:0.82rem;color:var(--text-secondary);display:block;margin-bottom:0.35rem;">Minecraft Username</label>
+          <input id="auth-username" class="input" placeholder="e.g. FrostKing" required />
+        </div>
+        <div>
+          <label style="font-size:0.82rem;color:var(--text-secondary);display:block;margin-bottom:0.35rem;">Password</label>
+          <input type="password" class="input" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop" onclick="if(event.target===this)toggleCart(false)">
+    <div class="drawer">
+      <div class="card-header">
+        <span class="card-title">🛒 Frost Cart</span>
+        <button class="icon-toggle" onclick="toggleCart(false)">✕</button>
+      </div>
+      <div id="cart-items-list" class="card-body stack-lg" style="flex:1;overflow-y:auto;"></div>
+      <div style="padding:1.25rem;border-top:1px solid var(--border-frost);background:rgba(5,11,18,0.65);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-size:1rem;">
+          <span style="color:var(--text-secondary);">Subtotal</span>
+          <strong id="cart-subtotal" class="font-mono">$0.00</strong>
+        </div>
+        <button class="btn btn-amber" style="width:100%;" onclick="checkoutCart()">Complete Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
